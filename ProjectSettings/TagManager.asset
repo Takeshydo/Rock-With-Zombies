@@ -11,7 +11,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - Ground
   - 
   - 
   - 
@@ -41,6 +41,10 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Ground
+    uniqueID: 2602349539
+    locked: 0
   m_RenderingLayers:
   - Default
+  - Ground
   m_MigratedRenderPipelines: []

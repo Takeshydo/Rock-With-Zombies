@@ -20,14 +20,21 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] public float tiltSmoothSpeed = 2f;
     
     //---Utilisable
-    [SerializeField] public bool isRunning;
+    private bool isRunning;
+    private bool isJumping;
+    public bool isGrounded;
+    
     private Transform cameraTransform;
     
     //-------VARIABLES MOTEUR---------//
     PlayerInputReader input;
     private Rigidbody rb;
     private GameObject modal;
+    private Transform groundCheck;
+    private float groundCheckRadius = 0.25f;
+    private LayerMask groundLayer;
     
+    //-------VARIABLES DEBUG----------//
     private Vector3 previousPos;
     
     void Awake()
@@ -35,6 +42,8 @@ public class PlayerMovement : MonoBehaviour
         input = GetComponent<PlayerInputReader>();
         rb = GetComponent<Rigidbody>();
         modal = GameObject.Find("Modal");
+        groundCheck = GameObject.Find("GroundDetector").transform;
+        groundLayer = LayerMask.GetMask("Ground");
         cameraTransform = GetComponentInChildren<Camera>().transform;
     }
 
@@ -49,7 +58,11 @@ public class PlayerMovement : MonoBehaviour
     }
     private void FixedUpdate()
     {
+        checkGround();
+        
+        
         Walk(input.Move, Run());
+        Jump();
     }
 
     //--------FUNCTION POUR CE DEPLACER-------------//
@@ -102,6 +115,15 @@ public class PlayerMovement : MonoBehaviour
         return currentSpeed;
     }
 
+    private void Jump()
+    {
+        float jumpForce = 7f;
+        if (input.jumpActionPressed && isGrounded)
+        {
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, rb.linearVelocity.z);
+        }
+    }
+
     private void RunEffect()
     {
         if (modal == null) return;
@@ -119,6 +141,11 @@ public class PlayerMovement : MonoBehaviour
         
         Quaternion targetLocalRot = Quaternion.Euler(0f, 0f, targetRoll);
         modal.transform.localRotation = Quaternion.Slerp(modal.transform.localRotation, targetLocalRot, tiltSmoothSpeed * Time.fixedDeltaTime);
+    }
+
+    private void checkGround()
+    {
+        isGrounded = Physics.CheckSphere(groundCheck.position, groundCheckRadius, groundLayer, QueryTriggerInteraction.Ignore);
     }
 }
 
