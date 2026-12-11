@@ -7,7 +7,7 @@ public class CameraMovement : MonoBehaviour
     public Transform anchor;
     [SerializeField] public Transform player;
     
-    private float lookSensitivity = 0.2f;
+    private float lookSensitivity = 1.5f;
     private float minAngle = -30f;
     private float maxAngle = 30f;
 
